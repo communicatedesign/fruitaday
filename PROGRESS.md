@@ -34,7 +34,7 @@ Double-click `index.html` and it opens in a web browser.
 - [ ] Replace the placeholder "What's inside" facts with real ones
 - [ ] Choose my own slogan (or keep the placeholder)
 - [ ] Put my first name at the bottom (first name only!)
-- [ ] Maybe: make quiz answer colours match their fruit
+- [x] Quiz answer colours match their fruit (in Design 3)
 - [ ] Anything else I think of!
 
 ## Where things are
@@ -52,3 +52,14 @@ Double-click `index.html` and it opens in a web browser.
 - Both have the same content. Use the "Design 1 / Design 2" switch in the
   bottom-right corner to flip between them.
 - [ ] Decide which design to keep (or mix bits of both)
+
+## Design 3: "My drawings"
+
+- **Design 3** (`design-3.html`, `design-3.css`, `design-3.js`): looks like a page
+  from my sketchbook, and uses my real drawings.
+- My scanned sketchbook pages are in the `raw` folder. The cut-out drawings the
+  website uses are in `images` (tubs, tiny fruits, "Berry Day" lettering, carton net).
+- The tiny fruit stands in for the letter "a", just like on my labels.
+- [ ] Draw the Orange a Day tub (it says "drawing coming soon" for now)
+- [ ] Designs 1 and 2 still use placeholders, not my drawings
+- [ ] Design 3 is not on the public website yet (ask Claude to publish it)

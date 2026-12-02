@@ -1,0 +1,538 @@
+/* =========================================================
+   FRUIT A DAY - DESIGN 3: "My drawings"
+   This design looks like a page from my sketchbook:
+   dotty paper, black pen outlines and coloured pencil.
+   The colours come from my own drawings.
+   ========================================================= */
+
+/* ---------- Colours (taken from my pencil colours) ---------- */
+:root {
+  --ink: #1F1A17;        /* black pen */
+  --paper: #FDFCF8;      /* sketchbook paper */
+  --dot: #C9C6D6;        /* the little dots on the paper */
+
+  --berry: #E8323C;
+  --orange: #F58220;
+  --mango: #F7A823;
+  --apple: #8CC63F;
+  --leaf: #1F7A3A;
+
+  --hand: "Patrick Hand", "Comic Sans MS", cursive;
+  --chunky: "Fredoka", "Trebuchet MS", Arial, sans-serif;
+  /* A wobbly outline, so boxes look drawn by hand */
+  --wobble: 255px 18px 225px 18px / 18px 225px 18px 255px;
+}
+
+/* Each flavour sets its own colours.
+   --fill is the colour inside the big chunky letters. */
+body[data-flavour="fruit"] {
+  --main: #F6D34A;
+  --deep: #8A6200;
+  --tint: #FFF6CF;
+  --fill: linear-gradient(90deg, var(--berry), var(--orange), var(--mango), var(--apple));
+}
+body[data-flavour="berry"] {
+  --main: var(--berry);
+  --deep: #B3202A;
+  --tint: #FFE3E4;
+  --fill: var(--berry);
+}
+body[data-flavour="orange"] {
+  --main: var(--orange);
+  --deep: #B85400;
+  --tint: #FFE9D2;
+  --fill: var(--orange);
+}
+body[data-flavour="mango"] {
+  --main: var(--mango);
+  --deep: #9A5B00;
+  --tint: #FFF0C4;
+  /* red at the top to green at the bottom, like my Mango letters */
+  --fill: linear-gradient(180deg, #E8323C 12%, #F58220 38%, #F3E245 64%, #5FAD41 88%);
+}
+body[data-flavour="apple"] {
+  --main: var(--apple);
+  --deep: var(--leaf);
+  --tint: #E9F6D3;
+  --fill: var(--leaf);
+}
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--chunky);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--ink);
+  /* dotty sketchbook paper */
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+
+img { max-width: 100%; display: block; }
+
+/* anything marked "hidden" really is hidden */
+[hidden] { display: none !important; }
+
+a { color: inherit; }
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.05;
+  margin: 0 0 0.4em;
+  /* wavy pencil underline in the flavour colour */
+  text-decoration: underline wavy var(--main) 4px;
+  text-underline-offset: 0.18em;
+}
+
+h3 { margin: 0 0 0.3em; font-size: 1.3rem; }
+
+/* ---------- Top bar ---------- */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+.wordmark img { height: 1.3em; width: auto; }
+
+.nav-links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.3rem; }
+.nav-links a {
+  font-family: var(--hand);
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+.nav-links a:hover { text-decoration: underline wavy var(--main) 2px; }
+
+/* ---------- Welcome ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem;
+}
+
+/* Colour swatches, scribbled like the ones in my sketchbook */
+.swatches { display: flex; gap: 0.6rem; margin-bottom: 1.6rem; }
+.swatches span {
+  width: 26px;
+  height: 46px;
+  border-radius: 6px 9px 5px 8px;
+  /* thin gaps make it look like pencil strokes */
+  background: repeating-linear-gradient(92deg, var(--c) 0 4px, color-mix(in srgb, var(--c) 55%, white) 4px 6px);
+  transform: rotate(var(--r, 0deg));
+}
+.swatches span:nth-child(1) { --c: #F77FBE; --r: -3deg; }
+.swatches span:nth-child(2) { --c: #E8323C; --r: 2deg; }
+.swatches span:nth-child(3) { --c: #F58220; --r: -1deg; }
+.swatches span:nth-child(4) { --c: #F3E245; --r: 3deg; }
+.swatches span:nth-child(5) { --c: #A8D94E; --r: -2deg; }
+.swatches span:nth-child(6) { --c: #1F7A3A; --r: 1deg; }
+.swatches span:nth-child(7) { --c: #A6553A; --r: -3deg; }
+.swatches span:nth-child(8) { --c: #C97A12; --r: 2deg; }
+
+/* The big chunky letters: coloured in, with a black pen outline */
+.logo-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.22em;
+  margin: 0;
+  font-size: clamp(3.4rem, 9.5vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.word,
+.a-slot span {
+  background: var(--fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.045em var(--ink);
+  padding: 0.08em 0.02em;
+  /* this stops some phones forgetting to colour the letters in */
+  will-change: transform;
+}
+.logo-words .word:nth-child(1) { transform: rotate(-3deg); }
+.logo-words .word:nth-child(3) { transform: rotate(2deg); }
+
+/* The tiny fruit that stands in for the letter "a" */
+.a-slot { display: inline-flex; align-items: center; }
+.a-slot img {
+  height: 0.8em;
+  width: auto;
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(8deg) translateY(-6%); }
+}
+
+.slogan {
+  font-family: var(--hand);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  margin: 1.2rem 0 1.6rem;
+}
+
+.btn {
+  display: inline-block;
+  font: 700 1.15rem var(--chunky);
+  color: var(--ink);
+  background: var(--main);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble);
+  padding: 0.65em 1.5em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 5px 0 var(--ink);
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.4s;
+}
+.btn:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 6px 7px 0 var(--ink); }
+.btn:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-plain { background: var(--paper); }
+
+/* My tub drawings. With "all flavours" picked you see all three;
+   pick a flavour and its tub comes to the front. */
+.hero-art {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.tub {
+  position: absolute;
+  height: auto;
+  transition: all 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* all three together */
+.tub-berry { width: 52%; left: 0; top: 2%; transform: rotate(-6deg); z-index: 2; }
+.tub-mango { width: 36%; left: 60%; top: 0; transform: rotate(6deg); z-index: 1; }
+.tub-apple { width: 46%; left: 24%; top: 50%; transform: rotate(-3deg); z-index: 3; }
+.tub-orange { display: none; }
+
+/* one flavour picked: hide the others, make the chosen one big */
+body:not([data-flavour="fruit"]) .tub { opacity: 0; transform: scale(0.4) rotate(-20deg); pointer-events: none; }
+body[data-flavour="berry"] .tub-berry {
+  opacity: 1; width: 96%; left: 2%; top: 4%; transform: rotate(-3deg);
+}
+body[data-flavour="apple"] .tub-apple {
+  opacity: 1; width: 84%; left: 8%; top: 3%; transform: rotate(-3deg);
+}
+body[data-flavour="mango"] .tub-mango {
+  opacity: 1; width: 68%; left: 16%; top: 2%; transform: rotate(3deg);
+}
+
+/* There's no orange drawing yet, so it gets a "coming soon" note */
+.coming-soon {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  inset: 12% 10%;
+  border: 3px dashed var(--ink);
+  border-radius: var(--wobble);
+  background: var(--tint);
+  font: 1.5rem var(--hand);
+  text-align: center;
+  padding: 1.5rem;
+  filter: none;
+}
+.coming-emoji { font-size: 4.5rem; line-height: 1; }
+body[data-flavour="orange"] .tub-orange { display: flex; opacity: 1; transform: rotate(-2deg); }
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+}
+.section > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+
+/* A soft wash of the flavour colour, with the paper dots still showing */
+.section-tint {
+  background-color: var(--tint);
+  background-image: radial-gradient(color-mix(in srgb, var(--deep) 30%, transparent) 1.2px, transparent 1.6px);
+  background-size: 22px 22px;
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  transition: background-color 0.5s;
+}
+
+.section-intro { font-size: 1.2rem; max-width: 640px; margin-top: 0; }
+.hint, .placeholder-note { font-family: var(--hand); font-size: 1.3rem; color: var(--deep); margin: 0 auto 2rem; }
+
+/* ---------- Flavour cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+  margin-top: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: inherit;
+  color: var(--ink);
+  text-align: center;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble);
+  padding: 1.2rem 1rem 1.3rem;
+  cursor: pointer;
+  box-shadow: 5px 6px 0 var(--c);
+  transition: transform 0.25s, box-shadow 0.25s, background-color 0.3s;
+}
+.card[data-choose="berry"] { --c: var(--berry); --t: #FFE3E4; }
+.card[data-choose="orange"] { --c: var(--orange); --t: #FFE9D2; }
+.card[data-choose="mango"] { --c: var(--mango); --t: #FFF0C4; }
+.card[data-choose="apple"] { --c: var(--apple); --t: #E9F6D3; }
+.card:nth-child(odd) { transform: rotate(-1.2deg); }
+.card:nth-child(even) { transform: rotate(1deg); }
+.card:hover { transform: translateY(-6px) rotate(0deg); box-shadow: 8px 10px 0 var(--c); }
+.card.is-active { background: var(--t); transform: scale(1.04) rotate(0deg); box-shadow: 8px 10px 0 var(--c); }
+
+.card-picture {
+  height: 150px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+}
+.card-picture img { max-height: 100%; width: auto; }
+.card-picture .coming {
+  width: 80%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--ink);
+  border-radius: var(--wobble);
+  font: 1.05rem/1.1 var(--hand);
+}
+.card-picture .coming b { font-size: 2.6rem; line-height: 1.1; }
+
+.card-name {
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  font-weight: 700;
+  font-size: 1.45rem;
+  margin-bottom: 0.4rem;
+}
+.card-name img { height: 1.1em; width: auto; }
+.card-description { font-size: 0.98rem; }
+.card-tagline { font: 1.2rem var(--hand); margin-top: 0.6rem; }
+
+.text-button {
+  display: block;
+  margin-top: 2rem;
+  font: 1.3rem var(--hand);
+  color: var(--ink);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline wavy var(--main) 2px;
+  text-underline-offset: 0.2em;
+}
+body[data-flavour="fruit"] .text-button { visibility: hidden; }
+
+/* ---------- From my sketchbook ---------- */
+.sketch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  text-align: left;
+}
+
+/* a sheet of paper, stuck down with a strip of tape */
+.page {
+  position: relative;
+  margin: 0;
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.6px);
+  background-size: 22px 22px;
+  border: 2px solid var(--ink);
+  padding: 2rem 1.5rem 1.3rem;
+  box-shadow: 6px 8px 0 rgba(31, 26, 23, 0.15);
+  transform: rotate(-1deg);
+}
+.page:nth-child(even) { transform: rotate(1.2deg); }
+.page::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 110px;
+  height: 28px;
+  margin-left: -55px;
+  background: color-mix(in srgb, var(--main) 70%, transparent);
+  transform: rotate(-3deg);
+  transition: background-color 0.5s;
+}
+.page-wide { grid-column: 1 / -1; }
+.page-wide img { width: 100%; max-width: 760px; margin: 0 auto; }
+
+.page figcaption, .note { font-family: var(--hand); font-size: 1.3rem; line-height: 1.3; margin-top: 1rem; }
+.page figcaption strong, .note strong { display: block; font: 700 1.2rem var(--chunky); }
+
+.lettering { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 0.5rem 1.2rem; }
+.lettering img { height: clamp(90px, 14vw, 150px); width: auto; }
+.lettering img:last-child { height: clamp(60px, 9vw, 96px); }
+
+.minis { display: flex; align-items: center; justify-content: space-around; min-height: 150px; }
+.minis img { height: 110px; width: auto; }
+.minis img:nth-child(1) { transform: rotate(-8deg); }
+.minis img:nth-child(3) { transform: rotate(6deg); }
+
+/* a sticky note */
+.note {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 520px;
+  margin-top: 0;
+  background: var(--main);
+  border: 2px solid var(--ink);
+  padding: 1.2rem 1.5rem;
+  transform: rotate(-1.5deg);
+  box-shadow: 5px 6px 0 rgba(31, 26, 23, 0.2);
+  transition: background-color 0.5s;
+}
+.note em { font-style: normal; text-decoration: underline wavy var(--ink) 1.5px; text-underline-offset: 0.18em; }
+
+/* ---------- What's inside ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.3rem;
+  text-align: left;
+}
+.fact {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble);
+  padding: 1.3rem 1.2rem;
+  border-top: 12px solid var(--c);
+}
+.fact:nth-child(1) { --c: var(--berry); transform: rotate(-1deg); }
+.fact:nth-child(2) { --c: var(--orange); transform: rotate(0.8deg); }
+.fact:nth-child(3) { --c: var(--mango); transform: rotate(-0.6deg); }
+.fact:nth-child(4) { --c: var(--apple); transform: rotate(1deg); }
+.fact p { margin: 0; }
+
+/* ---------- Quiz ---------- */
+.quiz-card {
+  max-width: 640px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble);
+  padding: 2rem 1.5rem;
+  margin-top: 2rem;
+  box-shadow: 7px 8px 0 var(--ink);
+}
+.quiz-progress { font: 1.25rem var(--hand); color: var(--deep); margin: 0 0 0.3rem; }
+.quiz-question { font-size: 1.7rem; margin-bottom: 1.2rem; }
+
+.quiz-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.quiz-answer {
+  font: 500 1.08rem var(--chunky);
+  color: var(--ink);
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--wobble);
+  padding: 0.8em 0.6em;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+/* Each answer button is the colour of the fruit it points to */
+.quiz-answer[data-flavour="berry"] { background: #FF8FB1; }   /* pink */
+.quiz-answer[data-flavour="orange"] { background: #F9A14A; }  /* orange */
+.quiz-answer[data-flavour="mango"] { background: #F7D84A; }   /* yellow */
+.quiz-answer[data-flavour="apple"] { background: #9CCB4A; }   /* green */
+.quiz-answer:hover { transform: rotate(-1.5deg) scale(1.04); box-shadow: 3px 4px 0 var(--ink); }
+
+.result-picture { height: 190px; display: flex; align-items: center; justify-content: center; font-size: 6rem; }
+.result-picture img { max-height: 100%; width: auto; }
+.result-name { font-size: 2.3rem; margin: 0.5rem 0 0.2rem; }
+.result-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+
+/* ---------- Bottom bit ---------- */
+.footer {
+  text-align: center;
+  padding: 3rem 1.5rem 5.5rem;
+}
+.footer p { margin: 0.3rem 0; }
+.footer-thanks { font-weight: 700; font-size: 1.4rem; }
+.footer a { display: inline-block; margin-top: 1rem; font: 1.25rem var(--hand); }
+
+/* ---------- Design switch (bottom-right corner) ---------- */
+.design-switch {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 50;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #1F1A17;
+  border-radius: 999px;
+  font: 700 0.8rem Arial, sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.design-switch a { color: #fff; text-decoration: none; padding: 0.4em 0.9em; border-radius: 999px; }
+.design-switch a.is-current { background: #fff; color: #1F1A17; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 900px) {
+  .cards, .facts { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-bottom: 3rem; }
+  .hero-art { max-width: 400px; }
+  .sketch-grid { grid-template-columns: 1fr; }
+  .section { padding: 3.5rem 1.1rem; }
+}
+
+@media (max-width: 480px) {
+  .cards, .facts, .quiz-answers { grid-template-columns: 1fr; }
+  .nav { justify-content: center; }
+}
+
+/* Keyboard users can see where they are */
+:focus-visible { outline: 4px solid var(--deep); outline-offset: 3px; }
+
+/* People who prefer less movement get a calm page */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}

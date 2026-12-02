@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fruit a Day | One bowl. One fruit. One great day!</title>
+
+  <!-- DESIGN 3: built around my own sketchbook drawings.
+       The pictures are in the "images" folder. They were cut out of
+       the scanned sketchbook pages in the "raw" folder. -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="design-3.css">
+</head>
+<body data-flavour="fruit">
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="nav" id="top">
+    <a class="wordmark" href="#top">
+      Fruit <img src="images/berry-mini.webp" alt="a"> Day
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#flavours">Flavours</a>
+      <a href="#sketchbook">My designs</a>
+      <a href="#inside">What's inside</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <!-- ============ 1. WELCOME ============ -->
+  <section class="hero">
+    <div class="hero-text">
+      <!-- Colour swatches, like the ones at the edge of my sketchbook pages -->
+      <div class="swatches" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <!-- On my labels a tiny fruit stands in for the letter "a" -->
+      <h1 class="logo-words" id="logo-words" aria-label="Fruit a Day">
+        <span class="word" id="hero-fruit">Fruit</span>
+        <span class="a-slot"><img id="hero-mini" src="images/berry-mini.webp" alt=""><span id="hero-a" hidden>a</span></span>
+        <span class="word">Day</span>
+      </h1>
+
+      <!-- PLACEHOLDER slogan: change it to your own! -->
+      <p class="slogan">One bowl. One fruit. One great day!</p>
+      <a class="btn" href="#flavours">Pick your flavour ↓</a>
+    </div>
+
+    <div class="hero-art" id="hero-art">
+      <img class="tub tub-berry" src="images/berry-tub.webp" alt="My drawing of the Berry a Day tub: a strawberry">
+      <img class="tub tub-mango" src="images/mango-tub.webp" alt="My drawing of the Mango a Day tub: a mango with a leaf">
+      <img class="tub tub-apple" src="images/apple-tub.webp" alt="My drawing of the Apple a Day tub: a green apple">
+      <div class="tub tub-orange coming-soon">
+        <span class="coming-emoji">🍊</span>
+        <span>Orange a Day drawing coming soon!</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ============ 2. FLAVOURS ============ -->
+    <section class="section" id="flavours">
+      <h2>Our flavours</h2>
+      <p class="section-intro" id="flavour-intro">
+        Crunchy cereal packed with real fruit. There are four tasty flavours
+        to choose from, so you can have a different fruit every day!
+      </p>
+      <p class="hint">Click a fruit to see the whole website change!</p>
+
+      <!-- The four flavour cards are built by design-3.js -->
+      <div class="cards" id="cards" role="group" aria-label="Choose a flavour"></div>
+
+      <button class="text-button" id="show-all">← Show all flavours</button>
+    </section>
+
+    <!-- ============ 3. MY DESIGNS ============ -->
+    <section class="section section-tint" id="sketchbook">
+      <h2>From my sketchbook</h2>
+      <p class="section-intro">These are my design ideas for the cereal packaging.</p>
+
+      <div class="sketch-grid">
+        <figure class="page page-wide">
+          <img src="images/carton-net.webp" alt="My drawing of the carton net, with the back, front and two sides labelled">
+          <figcaption>
+            <strong>The carton net</strong>
+            This flat shape folds up into the box. It has a front, a back and two sides.
+          </figcaption>
+        </figure>
+
+        <figure class="page">
+          <div class="lettering">
+            <img src="images/berry-word.webp" alt="Berry, in my hand-drawn red letters">
+            <img src="images/day-word.webp" alt="Day, in my hand-drawn red letters">
+          </div>
+          <figcaption>
+            <strong>The lettering</strong>
+            Chunky letters with a tiny strawberry hiding inside.
+          </figcaption>
+        </figure>
+
+        <figure class="page">
+          <div class="minis">
+            <img src="images/berry-mini.webp" alt="A tiny strawberry">
+            <img src="images/mango-mini.webp" alt="A tiny mango">
+            <img src="images/apple-mini.webp" alt="A tiny apple">
+          </div>
+          <figcaption>
+            <strong>The tiny fruit</strong>
+            On every label, a little fruit sits between the two words.
+          </figcaption>
+        </figure>
+
+        <div class="note">
+          <strong>Fruit-shaped tubs</strong>
+          Each flavour comes in a tub shaped like its fruit. The top is the
+          <em>lid</em>, and the white part is the <em>label</em>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. WHAT'S INSIDE ============ -->
+    <section class="section" id="inside">
+      <h2>What's inside?</h2>
+      <p class="section-intro">Good stuff for growing grown-ups-to-be.</p>
+      <p class="placeholder-note">✏️ Placeholder facts: swap these for your real ones!</p>
+
+      <div class="facts">
+        <div class="fact">
+          <h3>Real dried fruit</h3>
+          <p>Every bowl has proper pieces of fruit, not just fruit flavouring.</p>
+        </div>
+        <div class="fact">
+          <h3>Wholegrain oats</h3>
+          <p>Slow energy to keep you going all the way to lunchtime.</p>
+        </div>
+        <div class="fact">
+          <h3>No added sugar</h3>
+          <p>All the sweetness comes from the fruit itself.</p>
+        </div>
+        <div class="fact">
+          <h3>Fibre and vitamins</h3>
+          <p>Helps towards your 5 a day and keeps your tummy happy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. QUIZ ============ -->
+    <section class="section section-tint" id="quiz">
+      <h2>Which Fruit a Day are you?</h2>
+      <p class="section-intro">Answer 5 quick questions to find your flavour!</p>
+
+      <div class="quiz-card" id="quiz-card">
+        <!-- The quiz questions live in design-3.js -->
+        <p class="quiz-progress" id="quiz-progress"></p>
+        <h3 class="quiz-question" id="quiz-question"></h3>
+        <div class="quiz-answers" id="quiz-answers"></div>
+      </div>
+
+      <div class="quiz-card quiz-result" id="quiz-result" hidden>
+        <p class="quiz-progress">You are…</p>
+        <div class="result-picture" id="result-picture"></div>
+        <h3 class="result-name" id="result-name"></h3>
+        <p id="result-text"></p>
+        <div class="result-buttons">
+          <button class="btn" id="result-try">See my flavour</button>
+          <button class="btn btn-plain" id="quiz-restart">Play again</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 6. BOTTOM BIT ============ -->
+  <footer class="footer">
+    <p class="footer-thanks">Thanks for visiting Fruit a Day!</p>
+    <!-- Change [First name] to your first name only, to stay safe online. -->
+    <p>A Design &amp; Technology project by <strong>[First name]</strong></p>
+    <a href="#top">Back to the top ↑</a>
+  </footer>
+
+  <!-- Switch between the designs to compare them -->
+  <nav class="design-switch" aria-label="Compare designs">
+    <a href="index.html">Design 1</a>
+    <a href="design-2.html">Design 2</a>
+    <a href="design-3.html" class="is-current">My drawings</a>
+  </nav>
+
+  <script src="design-3.js"></script>
+</body>
+</html>

@@ -62,4 +62,7 @@ Double-click `index.html` and it opens in a web browser.
 - The tiny fruit stands in for the letter "a", just like on my labels.
 - [ ] Draw the Orange a Day tub (it says "drawing coming soon" for now)
 - [ ] Designs 1 and 2 still use placeholders, not my drawings
-- [ ] Design 3 is not on the public website yet (ask Claude to publish it)
+- [x] Design 3 is on the public website
+- [x] Hand-drawn doodles down the edges (different every time the page loads,
+  and they don't move). They are drawn by `design-3.js`.
+- [x] The doodles and the three-line "Fruit / a / Day" title are on the public website

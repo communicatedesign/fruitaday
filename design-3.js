@@ -140,7 +140,6 @@ const miniOrder = ["berry", "mango", "apple"]; // the tiny fruits I've drawn
 const calmMode = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const heroMini = document.getElementById("hero-mini");
-const heroA = document.getElementById("hero-a");
 let miniTimer = null;
 let miniNumber = 0;
 
@@ -178,7 +177,6 @@ function showMini(key) {
     // "Fruit a Day" takes turns showing each tiny fruit
     heroMini.src = drawings[miniOrder[miniNumber]].mini;
     heroMini.hidden = false;
-    heroA.hidden = true;
     if (!calmMode) {
       miniTimer = setInterval(() => {
         miniNumber = (miniNumber + 1) % miniOrder.length;
@@ -188,11 +186,9 @@ function showMini(key) {
   } else if (drawings[key]) {
     heroMini.src = drawings[key].mini;
     heroMini.hidden = false;
-    heroA.hidden = true;
   } else {
-    // no tiny fruit drawn yet, so use the letter "a"
+    // no tiny fruit drawn yet, so it's just the letter "a"
     heroMini.hidden = true;
-    heroA.hidden = false;
   }
 }
 
@@ -280,6 +276,179 @@ document.getElementById("result-try").addEventListener("click", () => {
   document.getElementById("top").scrollIntoView({ behavior: calmMode ? "auto" : "smooth" });
 });
 
+// ---------- Doodles ----------
+// Fun shapes down the edges of the page. They are drawn fresh every time
+// the page loads, with wobbly lines so they look hand-drawn, and they
+// are different every time. They don't move.
+const pencils = ["#F77FBE", "#E8323C", "#F58220", "#F3E245", "#A8D94E", "#1F7A3A", "#C97A12"];
+const SVG = "http://www.w3.org/2000/svg";
+let doodleNumber = 0;
+
+function random(low, high) {
+  return low + Math.random() * (high - low);
+}
+
+// Points around a circle, used by a few of the shapes
+function ring(count, radius, squash) {
+  const points = [];
+  for (let i = 0; i < count; i++) {
+    const angle = (i / count) * Math.PI * 2 - Math.PI / 2;
+    const r = typeof radius === "function" ? radius(i) : radius;
+    points.push([50 + Math.cos(angle) * r, 50 + Math.sin(angle) * r * (squash || 1)]);
+  }
+  return points;
+}
+
+// Every shape is a list of pen strokes, drawn inside a 100 x 100 square.
+// "closed" strokes join back up, "curvy" strokes have no sharp corners.
+const doodleShapes = {
+  star: () => [{ closed: true, points: ring(10, (i) => (i % 2 ? 19 : 44)) }],
+  circle: () => [{ closed: true, curvy: true, points: ring(12, 38, random(0.8, 1)) }],
+  triangle: () => [{ closed: true, points: [[50, 10], [90, 84], [10, 84]] }],
+  square: () => [{ closed: true, points: [[16, 16], [84, 16], [84, 84], [16, 84]] }],
+  lightning: () => [{ closed: true, points: [[58, 6], [24, 54], [46, 54], [38, 94], [78, 40], [54, 40]] }],
+  heart: () => {
+    const points = [];
+    for (let i = 0; i < 18; i++) {
+      const t = (i / 18) * Math.PI * 2;
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+      points.push([50 + x * 2.6, 46 - y * 2.6]);
+    }
+    return [{ closed: true, curvy: true, points: points }];
+  },
+  spiral: () => {
+    const points = [];
+    for (let i = 0; i < 30; i++) {
+      const angle = (i / 29) * Math.PI * 5;
+      const r = 4 + (i / 29) * 40;
+      points.push([50 + Math.cos(angle) * r, 50 + Math.sin(angle) * r]);
+    }
+    return [{ curvy: true, points: points }];
+  },
+  zigzag: () => {
+    const points = [];
+    for (let i = 0; i < 7; i++) points.push([8 + i * 14, i % 2 ? 66 : 34]);
+    return [{ points: points }];
+  },
+  squiggle: () => {
+    const points = [];
+    for (let i = 0; i < 25; i++) points.push([6 + i * 3.7, 50 + Math.sin(i * 0.8) * 16]);
+    return [{ curvy: true, points: points }];
+  },
+  sparkle: () => [
+    { points: [[50, 8], [50, 92]] },
+    { points: [[8, 50], [92, 50]] },
+    { points: [[26, 26], [74, 74]] },
+    { points: [[74, 26], [26, 74]] },
+  ],
+};
+
+// Turn a stroke into a wobbly line. Every point is nudged a little bit,
+// like a real pen would be, so no two lines are ever the same.
+function wobblyLine(stroke, wobble) {
+  const nudge = (p) => [p[0] + random(-wobble, wobble), p[1] + random(-wobble, wobble)];
+  const at = (p) => p[0].toFixed(1) + " " + p[1].toFixed(1);
+  let points = stroke.points.map(nudge);
+
+  // closed shapes go a little way past the start, so the ends overlap
+  if (stroke.closed) {
+    points.push(nudge(stroke.points[0]));
+    if (stroke.curvy) points.push(nudge(stroke.points[1]));
+  }
+
+  let d = "M" + at(points[0]);
+  if (!stroke.curvy) {
+    points.slice(1).forEach((p) => (d += " L" + at(p)));
+    return d;
+  }
+  for (let i = 1; i < points.length - 1; i++) {
+    const next = points[i + 1];
+    const middle = [(points[i][0] + next[0]) / 2, (points[i][1] + next[1]) / 2];
+    d += " Q" + at(points[i]) + " " + at(middle);
+  }
+  return d + " L" + at(points[points.length - 1]);
+}
+
+function svgPart(name, settings) {
+  const part = document.createElementNS(SVG, name);
+  Object.keys(settings).forEach((key) => part.setAttribute(key, settings[key]));
+  return part;
+}
+
+function drawDoodle(shapeName) {
+  const strokes = doodleShapes[shapeName]();
+  const svg = svgPart("svg", { viewBox: "0 0 100 100", class: "doodle" });
+
+  // Every shape that joins up gets coloured in with a pencil: one long
+  // scribble going back and forth, that only shows inside the shape
+  // (and a tiny bit outside the lines).
+  if (strokes[0].closed) {
+    const id = "pencil-" + doodleNumber++;
+    const clip = svgPart("clipPath", { id: id });
+    clip.appendChild(svgPart("path", {
+      d: wobblyLine(strokes[0], 2) + " Z",
+      transform: "translate(" + random(-3, 3).toFixed(1) + " " + random(-3, 3).toFixed(1) + ")",
+    }));
+    svg.appendChild(clip);
+
+    let scribble = "";
+    let leftSide = true;
+    for (let y = -25; y < 125; y += random(3.6, 5.4)) {
+      const x = leftSide ? random(-28, -20) : random(120, 128);
+      scribble += (scribble ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+      leftSide = !leftSide;
+    }
+    const colouring = svgPart("g", { "clip-path": "url(#" + id + ")" });
+    colouring.appendChild(svgPart("path", {
+      class: "doodle-colour",
+      d: scribble,
+      style: "--pencil: " + pencils[Math.floor(Math.random() * pencils.length)],
+      transform: "rotate(" + random(0, 180).toFixed(0) + " 50 50)",
+    }));
+    svg.appendChild(colouring);
+  }
+
+  // Go over every line twice, like sketching with a pen
+  strokes.forEach((stroke) => {
+    svg.appendChild(svgPart("path", { d: wobblyLine(stroke, 2.2) }));
+    svg.appendChild(svgPart("path", { d: wobblyLine(stroke, 2.2), class: "doodle-again" }));
+  });
+  return svg;
+}
+
+function scatterDoodles() {
+  let bag = [];
+  document.querySelectorAll(".hero, .section, .footer").forEach((place) => {
+    const layer = document.createElement("div");
+    layer.className = "doodles";
+    layer.setAttribute("aria-hidden", "true");
+
+    // Split each edge into slots so the shapes don't pile up
+    const slots = Math.max(1, Math.round(place.offsetHeight / 190));
+    ["left", "right"].forEach((side) => {
+      for (let slot = 0; slot < slots; slot++) {
+        if (Math.random() < 0.2) continue; // leave a gap now and then
+        if (bag.length === 0) {
+          bag = Object.keys(doodleShapes).sort(() => Math.random() - 0.5);
+        }
+        const doodle = drawDoodle(bag.pop());
+        const size = random(46, 86);
+        doodle.style.width = size.toFixed(0) + "px";
+        doodle.style.height = size.toFixed(0) + "px";
+        doodle.style.top = (((slot + random(0.15, 0.7)) / slots) * 100).toFixed(1) + "%";
+        doodle.style.setProperty("--across", random(0.2, 0.8).toFixed(2));
+        doodle.style.setProperty("--half", (size / 2).toFixed(0) + "px");
+        doodle.style.rotate = random(-30, 30).toFixed(0) + "deg";
+        doodle.classList.add("doodle-" + side);
+        layer.appendChild(doodle);
+      }
+    });
+    place.prepend(layer);
+  });
+}
+
 // ---------- Get everything going ----------
 chooseFlavour("fruit");
 startQuiz();
+scatterDoodles();

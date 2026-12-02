@@ -128,9 +128,8 @@ h3 { margin: 0 0 0.3em; font-size: 1.3rem; }
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 2rem;
-  max-width: 1150px;
-  margin: 0 auto;
-  padding: 1.5rem 1.5rem 4rem;
+  /* the padding keeps everything in the middle 1150px of the screen */
+  padding: 1.5rem max(1.5rem, calc(50% - 575px + 1.5rem)) 4rem;
 }
 
 /* Colour swatches, scribbled like the ones in my sketchbook */
@@ -154,10 +153,10 @@ h3 { margin: 0 0 0.3em; font-size: 1.3rem; }
 
 /* The big chunky letters: coloured in, with a black pen outline */
 .logo-words {
-  display: flex;
-  flex-wrap: wrap;
+  /* three lines: Fruit, then "a", then Day, with the "a" in the middle */
+  display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0 0.22em;
   margin: 0;
   font-size: clamp(3.4rem, 9.5vw, 7rem);
   font-weight: 700;
@@ -179,11 +178,22 @@ h3 { margin: 0 0 0.3em; font-size: 1.3rem; }
 .logo-words .word:nth-child(1) { transform: rotate(-3deg); }
 .logo-words .word:nth-child(3) { transform: rotate(2deg); }
 
-/* The tiny fruit that stands in for the letter "a" */
-.a-slot { display: inline-flex; align-items: center; }
+/* The middle line: the letter "a" with the tiny fruit next to it */
+.a-slot {
+  position: relative;
+  display: inline-flex;
+  /* pull the three lines a bit closer together */
+  margin: -0.2em 0 -0.08em;
+}
 .a-slot img {
-  height: 0.8em;
+  /* the fruit hangs off the side, so the "a" stays exactly in the middle */
+  position: absolute;
+  left: 100%;
+  top: 0.32em;
+  margin-left: 0.08em;
+  height: 0.55em;
   width: auto;
+  max-width: none;
   animation: bob 2.4s ease-in-out infinite;
 }
 @keyframes bob {
@@ -494,6 +504,41 @@ body[data-flavour="fruit"] .text-button { visibility: hidden; }
 .footer-thanks { font-weight: 700; font-size: 1.4rem; }
 .footer a { display: inline-block; margin-top: 1rem; font: 1.25rem var(--hand); }
 
+/* ---------- Doodles ----------
+   Hand-drawn shapes down the edges of the page. design-3.js draws
+   them, and they are different every time the page loads. */
+.hero, .section, .footer { position: relative; }
+
+/* everything else sits on top of the doodles */
+.hero > :not(.doodles),
+.section > :not(.doodles),
+.footer > :not(.doodles) { position: relative; z-index: 1; }
+
+.section > .doodles { max-width: none; }
+.doodles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.doodle { position: absolute; overflow: visible; }
+/* the doodles stay in the empty strip at the side of the page */
+.doodle-left { left: calc(var(--across) * max(64px, 50% - 550px) - var(--half)); }
+.doodle-right { right: calc(var(--across) * max(64px, 50% - 550px) - var(--half)); }
+
+.doodle path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.doodle .doodle-again { stroke-width: 1.6; opacity: 0.7; }
+/* the pencil colouring-in (design-3.js picks the colour) */
+.doodle .doodle-colour { stroke: var(--pencil); stroke-width: 3.4; opacity: 0.8; }
+
 /* ---------- Design switch (bottom-right corner) ---------- */
 .design-switch {
   position: fixed;
@@ -521,6 +566,8 @@ body[data-flavour="fruit"] .text-button { visibility: hidden; }
   .hero-art { max-width: 400px; }
   .sketch-grid { grid-template-columns: 1fr; }
   .section { padding: 3.5rem 1.1rem; }
+  /* smaller, fainter doodles so the words are still easy to read */
+  .doodle { scale: 0.6; opacity: 0.45; }
 }
 
 @media (max-width: 480px) {

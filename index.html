@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fruit a Day | One bowl. One fruit. One great day!</title>
+
+  <!-- Round, chunky font. If there's no internet, it falls back to a similar font. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-flavour="fruit">
+
+  <!-- ============ 1. WELCOME ============ -->
+  <header class="hero" id="top">
+    <div class="floaters" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <!-- PLACEHOLDER: swap this circle for your real logo.
+           Put your logo in the "images" folder, then replace the whole
+           <div class="logo-placeholder"> with:
+           <img class="logo" src="images/logo.png" alt="Fruit a Day logo"> -->
+      <div class="logo-placeholder">
+        <span class="logo-emoji" id="logo-emoji">🥣</span>
+        <span class="logo-label">Your logo here</span>
+      </div>
+
+      <!-- script.js paints each letter of this a different colour -->
+      <h1 class="brand-name" id="brand-name">Fruit a Day</h1>
+
+      <!-- PLACEHOLDER slogan: change it to your own! -->
+      <p class="slogan">One bowl. One fruit. One great day!</p>
+
+      <a class="button big-button" href="#flavours">Pick your flavour ↓</a>
+    </div>
+
+    <!-- Wavy rainbow at the bottom of the welcome section -->
+    <svg class="waves" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="wave-berry" d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 V120 H0 Z"/>
+      <path class="wave-orange" d="M0 54 Q150 84 300 54 T600 54 T900 54 T1200 54 V120 H0 Z"/>
+      <path class="wave-mango" d="M0 76 Q150 50 300 76 T600 76 T900 76 T1200 76 V120 H0 Z"/>
+      <path class="wave-apple" d="M0 94 Q150 116 300 94 T600 94 T900 94 T1200 94 V120 H0 Z"/>
+      <path class="wave-page" d="M0 110 Q150 96 300 110 T600 110 T900 110 T1200 110 V120 H0 Z"/>
+    </svg>
+  </header>
+
+  <main>
+
+    <!-- ============ 2. FLAVOURS ============ -->
+    <section class="section" id="flavours">
+      <h2>Our flavours</h2>
+      <p class="section-intro">Click a fruit to see the whole website change!</p>
+
+      <div class="flavour-buttons" role="group" aria-label="Choose a flavour">
+        <button class="flavour-button" data-choose="berry">🍓 Berry</button>
+        <button class="flavour-button" data-choose="orange">🍊 Orange</button>
+        <button class="flavour-button" data-choose="mango">🥭 Mango</button>
+        <button class="flavour-button" data-choose="apple">🍏 Apple</button>
+        <button class="flavour-button" data-choose="fruit">🥣 All</button>
+      </div>
+
+      <div class="flavour-showcase">
+        <!-- PLACEHOLDER: this pretend cereal box can be swapped for a photo
+             of your real box design. See images/PUT-YOUR-DESIGNS-HERE.txt -->
+        <div class="cereal-box" id="cereal-box">
+          <div class="box-top"></div>
+          <div class="box-front">
+            <span class="box-emoji" id="box-emoji">🍓🍊🥭🍏</span>
+            <span class="box-name" id="box-name">Fruit a Day</span>
+            <span class="box-label">Your box design here</span>
+          </div>
+        </div>
+
+        <div class="flavour-text">
+          <h3 id="flavour-title">Fruit a Day</h3>
+          <p id="flavour-description">
+            Crunchy cereal packed with real fruit. There are four tasty flavours
+            to choose from, so you can have a different fruit every day!
+          </p>
+          <p class="flavour-tagline" id="flavour-tagline">Which one will you try first?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. WHAT'S INSIDE ============ -->
+    <section class="section section-light" id="inside">
+      <h2>What's inside?</h2>
+      <p class="section-intro">Good stuff for growing grown-ups-to-be.</p>
+      <p class="placeholder-note">✏️ Placeholder facts: swap these for your real ones!</p>
+
+      <div class="fact-grid">
+        <div class="fact-card">
+          <span class="fact-emoji" id="fact-fruit-emoji">🍓</span>
+          <h3>Real dried fruit</h3>
+          <p>Every bowl has proper pieces of fruit, not just fruit flavouring.</p>
+        </div>
+        <div class="fact-card">
+          <span class="fact-emoji">🌾</span>
+          <h3>Wholegrain oats</h3>
+          <p>Slow energy to keep you going all the way to lunchtime.</p>
+        </div>
+        <div class="fact-card">
+          <span class="fact-emoji">🚫🍬</span>
+          <h3>No added sugar</h3>
+          <p>All the sweetness comes from the fruit itself.</p>
+        </div>
+        <div class="fact-card">
+          <span class="fact-emoji">💪</span>
+          <h3>Fibre and vitamins</h3>
+          <p>Helps towards your 5 a day and keeps your tummy happy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. QUIZ ============ -->
+    <section class="section" id="quiz">
+      <h2>Which Fruit a Day are you?</h2>
+      <p class="section-intro">Answer 5 quick questions to find your flavour!</p>
+
+      <div class="quiz-card" id="quiz-card">
+        <!-- The quiz questions live in script.js, so they're easy to change. -->
+        <p class="quiz-progress" id="quiz-progress"></p>
+        <h3 class="quiz-question" id="quiz-question"></h3>
+        <div class="quiz-answers" id="quiz-answers"></div>
+      </div>
+
+      <div class="quiz-card quiz-result" id="quiz-result" hidden>
+        <p class="quiz-progress">You are…</p>
+        <span class="result-emoji" id="result-emoji"></span>
+        <h3 class="result-name" id="result-name"></h3>
+        <p id="result-text"></p>
+        <div class="result-buttons">
+          <button class="button" id="result-try">See my flavour</button>
+          <button class="button button-outline" id="quiz-restart">Play again</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 5. BOTTOM BIT ============ -->
+  <footer class="footer">
+    <p class="footer-thanks">Thanks for visiting Fruit a Day! 🍓🍊🥭🍏</p>
+    <!-- Change [First name] to your first name only, to stay safe online. -->
+    <p>A Design &amp; Technology project by <strong>[First name]</strong></p>
+    <a class="back-to-top" href="#top">Back to the top ↑</a>
+  </footer>
+
+  <!-- Switch between the two designs to compare them -->
+  <nav class="design-switch" aria-label="Compare designs">
+    <a href="index.html" class="is-current">Design 1</a>
+    <a href="design-2.html">Design 2</a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

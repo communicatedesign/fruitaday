@@ -1,0 +1,532 @@
+/* =========================================================
+   FRUIT A DAY - DESIGN 2
+   A more grown-up look: big elegant letters, bold blocks of
+   colour and tidy layouts. Still very colourful!
+   ========================================================= */
+
+:root {
+  /* The fruit colours (a bit deeper and richer than Design 1) */
+  --berry: #D7263D;
+  --orange: #F46036;
+  --mango: #F5B700;
+  --apple: #5FAD41;
+  --butter: #F6E27F;
+
+  --ink: #1F1A17;   /* nearly-black for text */
+  --cream: #FFF9EC; /* page background */
+}
+
+/* Each flavour sets: the main colour, a pale tint of it,
+   and the text colour that reads well on top of it. */
+body[data-flavour="fruit"]  { --main: var(--butter); --tint: #FBF1C4; --on-main: var(--ink); }
+body[data-flavour="berry"]  { --main: var(--berry);  --tint: #F9D9DD; --on-main: #ffffff; }
+body[data-flavour="orange"] { --main: var(--orange); --tint: #FDE0D5; --on-main: var(--ink); }
+body[data-flavour="mango"]  { --main: var(--mango);  --tint: #FDEFC0; --on-main: var(--ink); }
+body[data-flavour="apple"]  { --main: var(--apple);  --tint: #DDEFD5; --on-main: var(--ink); }
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+h1, h2, h3, .wordmark, .footer-wordmark, .panel-name, .fact-number, .result-name, .box-name {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-weight: 800;
+  line-height: 1;
+  margin: 0;
+}
+
+em {
+  font-style: italic;
+  font-weight: 600;
+}
+
+a { color: inherit; }
+
+/* Thin four-colour bar at the very top and bottom */
+.colour-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 10px;
+}
+.colour-bar span:nth-child(1) { background: var(--berry); }
+.colour-bar span:nth-child(2) { background: var(--orange); }
+.colour-bar span:nth-child(3) { background: var(--mango); }
+.colour-bar span:nth-child(4) { background: var(--apple); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--cream);
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.75em 1.6em;
+  transition: transform 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+}
+
+.text-button {
+  font: inherit;
+  font-weight: 700;
+  background: none;
+  border: none;
+  border-bottom: 2px solid var(--ink);
+  padding: 0.2em 0;
+  margin-top: 1.5rem;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+/* Only show "Show all flavours" once you've picked one */
+body[data-flavour="fruit"] .text-button { visibility: hidden; }
+
+/* ---------- Top bar ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1.2rem, 5vw, 4rem);
+  background: var(--main);
+  color: var(--on-main);
+  transition: background-color 0.5s, color 0.5s;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.logo-placeholder {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px dashed currentColor;
+  display: grid;
+  place-items: center;
+  font: 500 0.7rem "DM Sans", sans-serif;
+}
+
+.nav-logo { width: 44px; height: 44px; }
+
+.nav-links {
+  display: flex;
+  gap: clamp(0.8rem, 3vw, 2rem);
+  font-weight: 500;
+}
+
+.nav-links a {
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover { border-bottom-color: currentColor; }
+
+/* ---------- 1. Welcome ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(2.5rem, 7vw, 6rem) clamp(1.2rem, 5vw, 4rem) clamp(3rem, 8vw, 7rem);
+  background: var(--main);
+  color: var(--on-main);
+  transition: background-color 0.5s, color 0.5s;
+}
+
+.eyebrow {
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 1.2rem;
+}
+
+.hero h1 {
+  font-size: clamp(3.6rem, 11vw, 9rem);
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
+
+.hero h1 em { display: block; }
+
+.slogan {
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  margin: 1.6rem 0 2rem;
+  max-width: 22em;
+}
+
+/* Four leaf shapes in the fruit colours, with the box on top */
+.hero-art {
+  position: relative;
+  background: var(--cream);
+  border-radius: 32px;
+  padding: clamp(1.2rem, 3vw, 2.2rem);
+  max-width: 480px;
+  width: 100%;
+  justify-self: center;
+}
+
+.leaves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  aspect-ratio: 1;
+  transition: transform 0.8s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.leaf { transition: border-radius 0.8s; }
+.leaf-berry  { background: var(--berry);  border-radius: 0 100% 0 100%; }
+.leaf-orange { background: var(--orange); border-radius: 100% 0 100% 0; }
+.leaf-apple  { background: var(--apple);  border-radius: 100% 0 100% 0; }
+.leaf-mango  { background: var(--mango);  border-radius: 0 100% 0 100%; }
+
+.box-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46%;
+  aspect-ratio: 3 / 4;
+  transform: translate(-50%, -50%) rotate(-5deg);
+  background: var(--cream);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 10px 12px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  padding: 0.8rem;
+  transition: transform 0.4s;
+}
+
+.box-placeholder:hover { transform: translate(-50%, -52%) rotate(-2deg); }
+
+.box-emoji { font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.15; }
+.box-name { font-size: clamp(1.1rem, 2.4vw, 1.6rem); }
+
+.box-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  border: 1.5px dashed var(--ink);
+  border-radius: 6px;
+  padding: 0.15em 0.5em;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: clamp(3.5rem, 8vw, 7rem) clamp(1.2rem, 5vw, 4rem);
+}
+
+.section-head {
+  max-width: 38rem;
+  margin-bottom: 2.5rem;
+}
+
+.section h2 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.section-head p { margin: 0 0 0.6rem; font-size: 1.15rem; }
+
+.hint { font-weight: 700; }
+
+.placeholder-note {
+  display: inline-block;
+  font-size: 0.9rem !important;
+  border: 1.5px dashed var(--ink);
+  border-radius: 6px;
+  padding: 0.2em 0.7em;
+}
+
+.section-tint {
+  background: var(--tint);
+  transition: background-color 0.5s;
+}
+
+/* ---------- 2. Flavours: four tall panels of colour ---------- */
+.panels {
+  display: flex;
+  gap: 10px;
+  min-height: 440px;
+}
+
+.panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 24px;
+  padding: 1.6rem 1.4rem;
+  color: var(--ink);
+  overflow: hidden;
+  transition: flex 0.6s cubic-bezier(0.6, 0, 0.2, 1), border-radius 0.6s, transform 0.2s;
+}
+
+.panel:hover { transform: translateY(-6px); }
+
+.panel[data-choose="berry"]  { background: var(--berry); color: #fff; }
+.panel[data-choose="orange"] { background: var(--orange); }
+.panel[data-choose="mango"]  { background: var(--mango); }
+.panel[data-choose="apple"]  { background: var(--apple); }
+
+.panel-emoji {
+  font-size: 3.2rem;
+  line-height: 1;
+  margin-bottom: auto; /* pushes the emoji to the top */
+}
+
+.panel-name { font-size: clamp(1.5rem, 2.6vw, 2.3rem); }
+
+.panel-tagline { font-weight: 700; }
+
+/* The description only shows on the panel you've picked */
+.panel-description {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.6s, opacity 0.4s;
+}
+
+.panel.is-active {
+  flex: 2.6;
+  border-radius: 24px 120px 24px 24px;
+}
+
+.panel.is-active .panel-description {
+  max-height: 12em;
+  opacity: 1;
+}
+
+.panel-picked {
+  display: none;
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  padding: 0.1em 0.8em;
+}
+
+.panel.is-active .panel-picked { display: inline-block; }
+
+/* ---------- 3. What's inside ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.fact {
+  border-top: 6px solid var(--ink);
+  padding-top: 1.2rem;
+}
+
+.fact:nth-child(1) { border-color: var(--berry); }
+.fact:nth-child(2) { border-color: var(--orange); }
+.fact:nth-child(3) { border-color: var(--mango); }
+.fact:nth-child(4) { border-color: var(--apple); }
+
+.fact-number {
+  display: block;
+  font-size: 3.4rem;
+  font-style: italic;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.fact h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.fact p { margin: 0; }
+
+/* ---------- 4. Quiz (on a dark background) ---------- */
+.section-dark {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.quiz-card {
+  max-width: 720px;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 28px;
+  padding: clamp(1.5rem, 4vw, 2.8rem);
+  box-shadow: 14px 14px 0 var(--main);
+  transition: box-shadow 0.5s;
+}
+
+/* Five little bars that fill in as you answer */
+.quiz-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 1.2rem;
+}
+
+.quiz-steps span {
+  height: 8px;
+  border-radius: 999px;
+  background: #E5DCC8;
+}
+
+.quiz-steps span:nth-child(1).is-done { background: var(--berry); }
+.quiz-steps span:nth-child(2).is-done { background: var(--orange); }
+.quiz-steps span:nth-child(3).is-done { background: var(--mango); }
+.quiz-steps span:nth-child(4).is-done { background: var(--apple); }
+.quiz-steps span:nth-child(5).is-done { background: var(--ink); }
+
+.quiz-progress {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 0.6rem;
+}
+
+.quiz-question {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  margin-bottom: 1.5rem;
+}
+
+.quiz-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.quiz-answer {
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 0.8em 1em;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.quiz-answer:hover {
+  transform: translateX(4px);
+}
+
+.quiz-answer:nth-child(1):hover { background: var(--berry); color: #fff; }
+.quiz-answer:nth-child(2):hover { background: var(--orange); }
+.quiz-answer:nth-child(3):hover { background: var(--mango); }
+.quiz-answer:nth-child(4):hover { background: var(--apple); }
+
+.result-emoji { font-size: 4rem; line-height: 1; display: block; }
+
+.result-name {
+  font-size: clamp(2.6rem, 7vw, 4.4rem);
+  letter-spacing: -0.02em;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.result-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+/* ---------- 5. Bottom bit ---------- */
+.footer {
+  background: var(--main);
+  color: var(--on-main);
+  padding: clamp(3rem, 7vw, 5rem) clamp(1.2rem, 5vw, 4rem);
+  transition: background-color 0.5s, color 0.5s;
+}
+
+.footer-wordmark {
+  font-size: clamp(3rem, 12vw, 9rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.footer p { margin: 0 0 0.4rem; }
+.footer a { display: inline-block; margin-top: 1rem; font-weight: 700; }
+
+/* ---------- Switch between the two designs ---------- */
+.design-switch {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 50;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #1F1A17;
+  border-radius: 999px;
+  font: 700 0.8rem "DM Sans", Arial, sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.design-switch a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.4em 0.9em;
+  border-radius: 999px;
+}
+
+.design-switch a.is-current {
+  background: #fff;
+  color: #1F1A17;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-art { max-width: 380px; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .panels { flex-direction: column; min-height: 0; }
+  .panel { flex: none !important; }
+  .panel-emoji { margin-bottom: 0.4rem; }
+}
+
+@media (max-width: 520px) {
+  .facts { grid-template-columns: 1fr; }
+  .quiz-answers { grid-template-columns: 1fr; }
+  .nav-links { font-size: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}

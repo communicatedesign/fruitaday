@@ -1,0 +1,21 @@
+PUT YOUR REAL DESIGNS IN THIS FOLDER
+====================================
+
+Right now the website uses fruit emojis and simple shapes as placeholders.
+When you have your real designs, save them here (photos or scans are fine).
+
+Suggested file names:
+  logo.png          - your Fruit a Day logo
+  box-berry.png     - your Berry a Day box
+  box-apple.png     - your Apple a Day box
+  box-orange.png    - your Orange a Day box
+  box-mango.png     - your Mango a Day box
+
+Then, in index.html, look for comments that say PLACEHOLDER.
+They explain what to swap. (Or ask Claude to swap them in for you!)
+
+Other things to change:
+  - Slogan and "What's inside" facts -> index.html
+  - Flavour descriptions and quiz questions -> top of script.js
+  - Colours -> top of styles.css
+  - "[First name]" at the bottom of index.html -> your first name only

@@ -1,0 +1,891 @@
+/* =========================================================
+   FRUIT A DAY - styles
+   Colours for each flavour are at the top. Change them here
+   to match your real designs!
+   ========================================================= */
+
+/* Fruit a Day (the main brand) - butter yellow */
+body[data-flavour="fruit"] {
+  --main: #F7DC6F;
+  --dark: #7A5C00;
+  --light: #FFF8DC;
+}
+
+/* Berry a Day - pink-red */
+body[data-flavour="berry"] {
+  --main: #EF476F;
+  --dark: #8C1C3A;
+  --light: #FFE4EB;
+}
+
+/* Apple a Day - green */
+body[data-flavour="apple"] {
+  --main: #7BC950;
+  --dark: #2F6B1E;
+  --light: #EAF8E1;
+}
+
+/* Orange a Day - orange */
+body[data-flavour="orange"] {
+  --main: #FF8C1A;
+  --dark: #9A4500;
+  --light: #FFECD9;
+}
+
+/* Mango a Day - deep golden yellow */
+body[data-flavour="mango"] {
+  --main: #F2A900;
+  --dark: #7F5200;
+  --light: #FFF1C9;
+}
+
+/* ---------- Basics ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--dark);
+  background: var(--light);
+  /* Colours fade smoothly when you switch flavour */
+  transition: background-color 0.6s, color 0.6s;
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.4em;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+}
+
+/* ---------- Buttons (with wiggle!) ---------- */
+.button,
+.flavour-button,
+.quiz-answer {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border: 4px solid var(--dark);
+  border-radius: 999px;
+  padding: 0.6em 1.4em;
+  background: var(--main);
+  color: var(--dark);
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 5px 0 var(--dark);
+  transition: background-color 0.6s, transform 0.15s, box-shadow 0.15s;
+}
+
+.button:hover,
+.flavour-button:hover,
+.quiz-answer:hover {
+  animation: wiggle 0.4s ease-in-out;
+}
+
+.button:active,
+.flavour-button:active,
+.quiz-answer:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--dark);
+}
+
+.button-outline {
+  background: white;
+}
+
+.big-button {
+  font-size: 1.3rem;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg) scale(1.05); }
+  75% { transform: rotate(4deg) scale(1.05); }
+}
+
+/* ---------- 1. Welcome ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1rem;
+  background: var(--main);
+  transition: background-color 0.6s;
+  border-bottom: 8px solid var(--dark);
+}
+
+.hero-content {
+  position: relative; /* sits above the floating fruit */
+  z-index: 1;
+}
+
+.logo-placeholder {
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  background: white;
+  border: 5px dashed var(--dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: bob 3s ease-in-out infinite;
+}
+
+.logo {
+  width: 170px;
+  height: auto;
+  margin-bottom: 1.2rem;
+}
+
+.logo-emoji {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.logo-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+}
+
+.brand-name {
+  font-size: clamp(3rem, 11vw, 6.5rem);
+  font-weight: 700;
+  color: white;
+  -webkit-text-stroke: 3px var(--dark);
+  paint-order: stroke fill;
+  text-shadow: 0 6px 0 var(--dark);
+  letter-spacing: 0.02em;
+}
+
+.slogan {
+  font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+  font-weight: 600;
+  margin: 0 0 1.8rem;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Floating fruit and cereal pieces */
+.floaters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floater {
+  position: absolute;
+  top: -60px;
+  opacity: 0.85;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 4rem 1.2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-light {
+  max-width: none;
+  background: white;
+}
+
+.section-light > * {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-intro {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.placeholder-note {
+  text-align: center;
+  font-size: 0.95rem;
+  background: var(--light);
+  border: 2px dashed var(--dark);
+  border-radius: 12px;
+  padding: 0.4em 1em;
+  width: fit-content;
+  margin: -1rem auto 2rem;
+}
+
+/* ---------- 2. Flavours ---------- */
+.flavour-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 2.5rem;
+}
+
+.flavour-button {
+  background: white;
+}
+
+/* The flavour you've picked gets filled in */
+.flavour-button.is-active {
+  background: var(--main);
+}
+
+.flavour-showcase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+}
+
+.flavour-text {
+  flex: 1 1 320px;
+  max-width: 480px;
+}
+
+.flavour-text h3 {
+  font-size: 2.4rem;
+}
+
+.flavour-tagline {
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+/* Pretend cereal box (placeholder) */
+.cereal-box {
+  width: 220px;
+  flex-shrink: 0;
+  animation: bob 4s ease-in-out infinite;
+}
+
+.box-top {
+  height: 24px;
+  background: var(--dark);
+  border-radius: 10px 10px 0 0;
+  transition: background-color 0.6s;
+}
+
+.box-front {
+  height: 300px;
+  background: var(--main);
+  border: 5px solid var(--dark);
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 1rem;
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.12);
+  transition: background-color 0.6s;
+}
+
+.box-emoji {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  word-break: break-all;
+}
+
+.box-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  -webkit-text-stroke: 1.5px var(--dark);
+  paint-order: stroke fill;
+}
+
+.box-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: white;
+  border: 2px dashed var(--dark);
+  border-radius: 8px;
+  padding: 0.2em 0.6em;
+}
+
+/* Little pop when the flavour changes */
+.pop {
+  animation: pop 0.45s ease-out;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.85); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- 3. What's inside ---------- */
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.fact-card {
+  background: var(--light);
+  border: 4px solid var(--dark);
+  border-radius: 24px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: background-color 0.6s, transform 0.2s;
+}
+
+.fact-card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.fact-emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- 4. Quiz ---------- */
+.quiz-card {
+  max-width: 640px;
+  margin: 0 auto;
+  background: white;
+  border: 5px solid var(--dark);
+  border-radius: 28px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 8px 0 var(--dark);
+}
+
+.quiz-progress {
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.quiz-question {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.quiz-answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.quiz-answer {
+  background: var(--light);
+  border-radius: 18px;
+  width: 100%;
+}
+
+.result-emoji {
+  font-size: 5rem;
+  display: block;
+  animation: bob 2s ease-in-out infinite;
+}
+
+.result-name {
+  font-size: 2.6rem;
+}
+
+.result-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* ---------- 5. Bottom bit ---------- */
+.footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  transition: background-color 0.6s;
+}
+
+.footer-thanks {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.back-to-top {
+  color: white;
+  font-weight: 600;
+}
+
+/* People who've asked their computer for less motion get a calmer page */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .floaters {
+    display: none;
+  }
+}
+
+/* =========================================================
+   EXTRA FUNKY BITS ✨
+   Bubbles around text, rainbow colours and stripes.
+   These rainbow colours stay the same whatever flavour
+   you pick.
+   ========================================================= */
+:root {
+  --berry: #EF476F;
+  --orange: #FF8C1A;
+  --mango: #F2A900;
+  --apple: #7BC950;
+  --berry-light: #FFE4EB;
+  --orange-light: #FFECD9;
+  --mango-light: #FFF1C9;
+  --apple-light: #EAF8E1;
+  --rainbow: linear-gradient(90deg,
+    var(--berry) 0 25%, var(--orange) 25% 50%,
+    var(--mango) 50% 75%, var(--apple) 75% 100%);
+}
+
+/* Polka-dot bubbles all over the background */
+body {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--main) 35%, transparent) 9px,
+    transparent 10px
+  );
+  background-size: 56px 56px;
+}
+
+/* Rainbow stripes under the welcome section and above the bottom bit */
+.hero {
+  border-bottom: 16px solid;
+  border-image: var(--rainbow) 1;
+}
+
+.footer {
+  border-top: 16px solid;
+  border-image: var(--rainbow) 1;
+}
+
+/* Brand name gets a stacked rainbow shadow */
+.brand-name {
+  text-shadow:
+    3px 3px 0 var(--berry),
+    6px 6px 0 var(--orange),
+    9px 9px 0 var(--mango),
+    12px 12px 0 var(--apple);
+}
+
+/* Slogan in a speech bubble */
+.slogan {
+  position: relative;
+  width: fit-content;
+  margin: 0.4rem auto 2.2rem;
+  background: white;
+  border: 4px solid var(--dark);
+  border-radius: 30px;
+  padding: 0.4em 1.1em;
+  transform: rotate(-2deg);
+  box-shadow: 5px 5px 0 var(--dark);
+}
+
+.slogan::after {
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  left: 36px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-right: 4px solid var(--dark);
+  border-bottom: 4px solid var(--dark);
+  transform: rotate(45deg);
+}
+
+/* Section headings in bubbly stickers with rainbow shadows */
+.section h2 {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 0.8em;
+  background: white;
+  border: 5px solid var(--dark);
+  border-radius: 999px;
+  padding: 0.15em 0.8em 0.25em;
+  transform: rotate(-2deg);
+  box-shadow:
+    5px 5px 0 var(--berry),
+    10px 10px 0 var(--orange),
+    15px 15px 0 var(--mango),
+    20px 20px 0 var(--apple);
+}
+
+#inside h2 {
+  transform: rotate(2deg);
+}
+
+/* Flavour name in a bubble */
+.flavour-text h3 {
+  display: inline-block;
+  background: var(--main);
+  border: 4px solid var(--dark);
+  border-radius: 999px;
+  padding: 0.15em 0.7em 0.25em;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 5px 0 var(--dark);
+  transition: background-color 0.6s;
+}
+
+/* Each flavour button wears its own fruit colour */
+.flavour-button[data-choose="berry"] { background: var(--berry-light); }
+.flavour-button[data-choose="orange"] { background: var(--orange-light); }
+.flavour-button[data-choose="mango"] { background: var(--mango-light); }
+.flavour-button[data-choose="apple"] { background: var(--apple-light); }
+.flavour-button[data-choose="fruit"] { background: white; }
+
+.flavour-button.is-active {
+  background: var(--main);
+  transform: scale(1.12) rotate(-3deg);
+}
+
+/* Rainbow fact cards, tilted a little */
+.fact-card:nth-child(1) { background: var(--berry-light); border-color: var(--berry); transform: rotate(-2deg); }
+.fact-card:nth-child(2) { background: var(--orange-light); border-color: var(--orange); transform: rotate(1.5deg); }
+.fact-card:nth-child(3) { background: var(--mango-light); border-color: var(--mango); transform: rotate(-1.5deg); }
+.fact-card:nth-child(4) { background: var(--apple-light); border-color: var(--apple); transform: rotate(2deg); }
+
+.fact-card {
+  border-width: 5px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12);
+}
+
+.fact-card:hover {
+  transform: translateY(-8px) rotate(0deg) scale(1.03);
+}
+
+/* Rainbow quiz answers */
+.quiz-answer:nth-child(1) { background: var(--berry-light); }
+.quiz-answer:nth-child(2) { background: var(--orange-light); }
+.quiz-answer:nth-child(3) { background: var(--mango-light); }
+.quiz-answer:nth-child(4) { background: var(--apple-light); }
+
+.quiz-card {
+  border-width: 6px;
+  box-shadow:
+    0 8px 0 var(--dark),
+    0 16px 0 var(--main);
+}
+
+/* "Question 1 of 5" in a little bubble */
+.quiz-progress {
+  display: inline-block;
+  background: var(--main);
+  border: 3px solid var(--dark);
+  border-radius: 999px;
+  padding: 0.1em 0.8em;
+  transition: background-color 0.6s;
+}
+
+/* Bubbles that float up in the welcome section */
+.bubble {
+  position: absolute;
+  bottom: -90px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  background: radial-gradient(circle at 30% 30%,
+    rgba(255, 255, 255, 0.95) 0 14%,
+    rgba(255, 255, 255, 0.25) 16% 100%);
+  animation-name: rise;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes rise {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(25px, -55vh); }
+  100% { transform: translate(-10px, -115vh); }
+}
+
+/* Fact cards: 1 per row on phones, 2 on tablets, 4 on big screens
+   (so we never get a lonely card on its own row) */
+.fact-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .fact-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1000px) {
+  .fact-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* =========================================================
+   ABSTRACT ART BITS 🎨
+   Squiggles, zigzags, blobs, wonky shapes and extra colours.
+   ========================================================= */
+:root {
+  /* Two extra pop colours to go with the fruit rainbow */
+  --grape: #9B5DE5;
+  --sky: #00B4D8;
+}
+
+/* ---------- Scattered shapes ---------- */
+.shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.shape {
+  position: absolute;
+  opacity: 0.85;
+  animation: drift ease-in-out infinite alternate;
+}
+
+.shape svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shape-faint {
+  opacity: 0.35;
+}
+
+.shape-blob {
+  opacity: 0.22;
+}
+
+/* Shapes slowly drift and grow, like a lava lamp */
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(14px, -18px) scale(1.12); }
+}
+
+/* Keep the real content on top of the shapes */
+main {
+  position: relative;
+}
+
+.section {
+  position: relative;
+  z-index: 1;
+}
+
+.section-light {
+  overflow: hidden;
+}
+
+.section-light > *:not(.shapes) {
+  position: relative;
+  z-index: 1;
+}
+
+.section-light > .shapes {
+  max-width: none;
+  margin: 0;
+}
+
+.floaters {
+  z-index: 0;
+}
+
+/* ---------- Wavy rainbow under the welcome section ---------- */
+.hero {
+  border-bottom: none;
+  border-image: none;
+  padding-bottom: 8rem;
+}
+
+.waves {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 100px;
+  z-index: 1;
+}
+
+.wave-berry { fill: var(--berry); }
+.wave-orange { fill: var(--orange); }
+.wave-mango { fill: var(--mango); }
+.wave-apple { fill: var(--apple); }
+.wave-page { fill: var(--light); transition: fill 0.6s; }
+
+/* ---------- Colourful wonky letters ---------- */
+.brand-name {
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  -webkit-text-stroke: 3px var(--dark);
+  paint-order: stroke fill;
+  text-shadow: 0 6px 0 var(--dark), 0 10px 0 white;
+  animation: jiggle 2.4s ease-in-out infinite;
+}
+
+@keyframes jiggle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* White button so it pops off the colourful background */
+.big-button {
+  background: white;
+}
+
+/* ---------- Blobby, wonky shapes instead of neat boxes ---------- */
+.logo-placeholder {
+  animation: bob 3s ease-in-out infinite, morph 9s ease-in-out infinite;
+}
+
+@keyframes morph {
+  0%, 100% { border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%; }
+  33% { border-radius: 42% 58% 46% 54% / 56% 44% 56% 44%; }
+  66% { border-radius: 52% 48% 60% 40% / 42% 54% 46% 58%; }
+}
+
+.section h2 {
+  border-radius: 60px 100px 70px 110px / 100px 60px 110px 70px;
+  padding: 0.3em 1em 0.4em;
+}
+
+.fact-card {
+  padding: 2.2rem 1.8rem;
+}
+
+.fact-card:nth-child(1) { border-radius: 44px 90px 50px 84px / 84px 46px 90px 50px; }
+.fact-card:nth-child(2) { border-radius: 90px 46px 84px 52px / 50px 88px 46px 84px; }
+.fact-card:nth-child(3) { border-radius: 56px 84px 44px 92px / 90px 52px 84px 46px; }
+.fact-card:nth-child(4) { border-radius: 84px 52px 92px 44px / 46px 84px 52px 90px; }
+
+.quiz-card {
+  border-radius: 54px 96px 60px 88px / 84px 56px 92px 54px;
+  padding: 2.6rem 2.2rem;
+}
+
+.quiz-answer:nth-child(1) { border-radius: 30px 18px 26px 16px; }
+.quiz-answer:nth-child(2) { border-radius: 16px 28px 18px 30px; }
+.quiz-answer:nth-child(3) { border-radius: 18px 30px 16px 26px; }
+.quiz-answer:nth-child(4) { border-radius: 28px 16px 30px 18px; }
+
+.flavour-text h3 {
+  border-radius: 40px 70px 46px 76px / 70px 42px 74px 44px;
+  padding: 0.25em 0.9em 0.35em;
+}
+
+/* Extra colours on the buttons and bubbles */
+.flavour-button[data-choose="fruit"] {
+  background: linear-gradient(90deg,
+    var(--berry-light), var(--orange-light), var(--mango-light), var(--apple-light));
+}
+
+.flavour-button.is-active {
+  background: var(--main);
+}
+
+.slogan {
+  box-shadow: 5px 5px 0 var(--grape), 10px 10px 0 var(--sky);
+}
+
+.quiz-card {
+  box-shadow:
+    0 8px 0 var(--dark),
+    8px 16px 0 var(--grape),
+    16px 24px 0 var(--sky);
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Soft backing so words stay easy to read over the shapes */
+.section-intro {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.2em 0.9em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--light) 85%, transparent);
+}
+
+.section-light .section-intro {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.flavour-text p {
+  width: fit-content;
+  padding: 0.15em 0.5em;
+  margin-left: -0.5em;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--light) 85%, transparent);
+}
+
+/* ---------- Switch between the two designs ---------- */
+.design-switch {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 50;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #1F1A17;
+  border-radius: 999px;
+  font: 700 0.8rem Arial, sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.design-switch a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.4em 0.9em;
+  border-radius: 999px;
+}
+
+.design-switch a.is-current {
+  background: #fff;
+  color: #1F1A17;
+}

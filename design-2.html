@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fruit a Day | One bowl. One fruit. One great day!</title>
+
+  <!-- DESIGN 2: a more grown-up, colour-blocked look.
+       Same content as index.html (Design 1), so you can compare them. -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="design-2.css">
+</head>
+<body data-flavour="fruit">
+
+  <div class="colour-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="nav" id="top">
+    <a class="wordmark" href="#top">
+      <!-- PLACEHOLDER: swap this dashed circle for your real logo:
+           <img class="nav-logo" src="images/logo.png" alt=""> -->
+      <span class="logo-placeholder" title="Your logo here">logo</span>
+      <span>Fruit a Day</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#flavours">Flavours</a>
+      <a href="#inside">What's inside</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <!-- ============ 1. WELCOME ============ -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Real fruit cereal · Four flavours</p>
+      <h1><span id="hero-fruit">Fruit</span> <em>a Day</em></h1>
+      <!-- PLACEHOLDER slogan: change it to your own! -->
+      <p class="slogan">One bowl. One fruit. One great day!</p>
+      <a class="btn" href="#flavours">Pick your flavour</a>
+    </div>
+
+    <div class="hero-art">
+      <div class="leaves" id="leaves" aria-hidden="true">
+        <span class="leaf leaf-berry"></span>
+        <span class="leaf leaf-orange"></span>
+        <span class="leaf leaf-apple"></span>
+        <span class="leaf leaf-mango"></span>
+      </div>
+      <!-- PLACEHOLDER: swap this card for a photo of your real box design.
+           See images/PUT-YOUR-DESIGNS-HERE.txt -->
+      <div class="box-placeholder" id="box">
+        <span class="box-emoji" id="box-emoji">🍓🍊🥭🍏</span>
+        <span class="box-name" id="box-name">Fruit a Day</span>
+        <span class="box-label">Your box design here</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ============ 2. FLAVOURS ============ -->
+    <section class="section" id="flavours">
+      <div class="section-head">
+        <h2>Our flavours</h2>
+        <p id="flavour-intro">
+          Crunchy cereal packed with real fruit. There are four tasty flavours
+          to choose from, so you can have a different fruit every day!
+        </p>
+        <p class="hint">Choose a fruit to see the whole website change.</p>
+      </div>
+
+      <!-- The four colour panels are built by design-2.js -->
+      <div class="panels" id="panels" role="group" aria-label="Choose a flavour"></div>
+
+      <button class="text-button" id="show-all" data-choose="fruit">← Show all flavours</button>
+    </section>
+
+    <!-- ============ 3. WHAT'S INSIDE ============ -->
+    <section class="section section-tint" id="inside">
+      <div class="section-head">
+        <h2>What's inside?</h2>
+        <p>Good stuff for growing grown-ups-to-be.</p>
+        <p class="placeholder-note">Placeholder facts: swap these for your real ones!</p>
+      </div>
+
+      <div class="facts">
+        <article class="fact">
+          <span class="fact-number">01</span>
+          <h3>Real dried fruit</h3>
+          <p>Every bowl has proper pieces of fruit, not just fruit flavouring.</p>
+        </article>
+        <article class="fact">
+          <span class="fact-number">02</span>
+          <h3>Wholegrain oats</h3>
+          <p>Slow energy to keep you going all the way to lunchtime.</p>
+        </article>
+        <article class="fact">
+          <span class="fact-number">03</span>
+          <h3>No added sugar</h3>
+          <p>All the sweetness comes from the fruit itself.</p>
+        </article>
+        <article class="fact">
+          <span class="fact-number">04</span>
+          <h3>Fibre and vitamins</h3>
+          <p>Helps towards your 5 a day and keeps your tummy happy.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 4. QUIZ ============ -->
+    <section class="section section-dark" id="quiz">
+      <div class="section-head">
+        <h2>Which Fruit a Day are you?</h2>
+        <p>Answer 5 quick questions to find your flavour!</p>
+      </div>
+
+      <div class="quiz-card" id="quiz-card">
+        <div class="quiz-steps" id="quiz-steps" aria-hidden="true"></div>
+        <p class="quiz-progress" id="quiz-progress"></p>
+        <h3 class="quiz-question" id="quiz-question"></h3>
+        <div class="quiz-answers" id="quiz-answers"></div>
+      </div>
+
+      <div class="quiz-card quiz-result" id="quiz-result" hidden>
+        <p class="quiz-progress">You are…</p>
+        <span class="result-emoji" id="result-emoji"></span>
+        <h3 class="result-name" id="result-name"></h3>
+        <p id="result-text"></p>
+        <div class="result-buttons">
+          <button class="btn" id="result-try">See my flavour</button>
+          <button class="btn btn-outline" id="quiz-restart">Play again</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 5. BOTTOM BIT ============ -->
+  <footer class="footer">
+    <p class="footer-wordmark">Fruit <em>a Day</em></p>
+    <p>Thanks for visiting Fruit a Day!</p>
+    <!-- Change [First name] to your first name only, to stay safe online. -->
+    <p>A Design &amp; Technology project by <strong>[First name]</strong></p>
+    <a href="#top">Back to the top ↑</a>
+  </footer>
+
+  <div class="colour-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <!-- Switch between the two designs to compare them -->
+  <nav class="design-switch" aria-label="Compare designs">
+    <a href="index.html">Design 1</a>
+    <a href="design-2.html" class="is-current">Design 2</a>
+  </nav>
+
+  <script src="design-2.js"></script>
+</body>
+</html>

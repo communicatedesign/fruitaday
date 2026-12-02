@@ -268,6 +268,10 @@ function showResult() {
 
   quizCard.hidden = true;
   resultCard.hidden = false;
+
+  // Switch the whole website to the winning flavour straight away,
+  // just like clicking that flavour's card
+  chooseFlavour(quizWinner);
 }
 
 document.getElementById("quiz-restart").addEventListener("click", startQuiz);
